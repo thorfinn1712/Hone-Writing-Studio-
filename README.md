@@ -8,7 +8,7 @@ What it does
     Tone and readability — Flesch reading ease, sentence length, confidence, warmth, formality, and passive-voice signals.
     Goal-aware coaching — choose your audience (general, executive, client, academic, casual) and purpose (inform, persuade, request, explain, celebrate) for tailored advice.
     Refine tools — shorten, formalize, casualize, add confidence, or simplify a selection or the whole draft. Changes are shown as a diff before you apply them. This is transparent rules-based editing, not generative AI.
-    Your workspace — drafts, settings, and a custom dictionary are stored in this browser's local storage. Undo/redo, focus mode, light/dark themes, responsive layout, and Markdown/TXT export and import are built in.
+    Your workspace — drafts, settings, and a custom dictionary- is stored in this browser's local storage. Undo/redo, focus mode, light/dark themes, responsive layout, and Markdown/TXT export and import are built in.
     No telemetry — no analytics, accounts, or network calls to read your writing. The only network request after loading the app is the one-time proofreading engine download, which the host serves to your browser.
 
 Run locally
@@ -51,7 +51,7 @@ GitHub Pages (included workflow)
 
 .github/workflows/deploy.yml builds and publishes Hone on every push to main (or master).
 
-    Create a public GitHub repository (for example hone) and push this project to it.
+    Create a public GitHub repository (for example, hone) and push this project to it.
     In the repository, open Settings → Pages → Build and deployment and set Source to GitHub Actions.
     Wait for the Deploy Hone to GitHub Pages workflow to finish under the Actions tab.
     Open https://<your-username>.github.io/<repo-name>/.
@@ -59,7 +59,7 @@ GitHub Pages (included workflow)
 The workflow sets BASE_PATH=/<repo-name>/ automatically, matching how GitHub Pages serves project sites. Rename the repository and the site path follows; no config edits are needed. The Pages source setting must be selected once by hand before the first deployment.
 Cloudflare Workers / other static hosts
 
-wrangler.jsonc serves dist/ as an assets-only Worker. The root-relative build is the default when BASE_PATH is unset.
+wrangler. jsonc serves dist/ as an assets-only Worker. The root-relative build is the default when BASE_PATH is unset.
 
 bun run build
 npx wrangler deploy
