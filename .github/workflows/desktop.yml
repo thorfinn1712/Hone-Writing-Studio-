@@ -1,0 +1,98 @@
+name: Build Hone desktop apps
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  locate:
+    runs-on: ubuntu-latest
+    outputs:
+      dir: ${{ steps.find.outputs.dir }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Find the app folder
+        id: find
+        shell: bash
+        run: |
+          if [ -f package.json ]; then
+            dir="."
+          else
+            pkg="$(find . -maxdepth 3 -name package.json -not -path '*/node_modules/*' -print -quit)"
+            if [ -z "$pkg" ]; then
+              echo "Could not find package.json in this repository." >&2
+              exit 1
+            fi
+            dir="$(dirname "$pkg")"
+          fi
+          echo "App folder: $dir"
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+
+  package:
+    needs: locate
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows
+          - os: macos-latest
+            name: macos
+          - os: ubuntu-latest
+            name: linux
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ needs.locate.outputs.dir }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build app and installers
+        run: bun run desktop:build
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: hone-${{ matrix.name }}
+          if-no-files-found: error
+          path: |
+            ${{ needs.locate.outputs.dir }}/release/*.exe
+            ${{ needs.locate.outputs.dir }}/release/*.dmg
+            ${{ needs.locate.outputs.dir }}/release/*.AppImage
+            ${{ needs.locate.outputs.dir }}/release/*.deb
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [locate, package]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download installers
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" artifacts/* \
+            --repo "${{ github.repository }}" \
+            --title "Hone ${{ github.ref_name }}" \
+            --generate-notes
