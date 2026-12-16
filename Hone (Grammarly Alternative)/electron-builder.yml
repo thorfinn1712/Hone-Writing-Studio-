@@ -1,0 +1,50 @@
+# Packaging configuration for Hone's desktop apps.
+# Installers are written to release/. Build all three platforms with GitHub
+# Actions (.github/workflows/desktop.yml); locally run `bun run desktop:build`
+# to package the platform you are on.
+appId: studio.hone.app
+# Kept in sync with scripts/desktop.mjs, which installs Electron in a cache
+# outside the project.
+electronVersion: 45.7.0
+productName: Hone
+copyright: Copyright © 2026 Hone contributors
+directories:
+  output: release
+  buildResources: electron/resources
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+asar: true
+npmRebuild: false
+artifactName: Hone-${version}-${os}-${arch}.${ext}
+mac:
+  category: public.app-category.productivity
+  icon: electron/resources/icon.png
+  identity: null
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+win:
+  icon: electron/resources/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Hone
+linux:
+  icon: electron/resources/icons
+  category: Utility
+  syncDesktopName: true
+  maintainer: Hone contributors <noreply@example.com>
+  synopsis: Private, on-device writing studio
+  description: Hone is a calm, open-source writing studio with private, on-device proofreading, tone insights, and rewrite tools.
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]

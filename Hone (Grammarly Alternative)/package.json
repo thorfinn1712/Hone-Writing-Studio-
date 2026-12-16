@@ -1,0 +1,48 @@
+{
+  "name": "hone",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hone — a private, on-device writing studio",
+  "author": "Hone contributors",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/vendor-harper.mjs && vp dev",
+    "build": "node scripts/vendor-harper.mjs && tsc -b && vp build",
+    "lint": "vp lint src",
+    "preview": "vp preview",
+    "vendor:harper": "node scripts/vendor-harper.mjs",
+    "desktop": "node scripts/vendor-harper.mjs && tsc -b && vp build && node scripts/desktop.mjs run",
+    "desktop:build": "node scripts/vendor-harper.mjs && tsc -b && vp build && node scripts/desktop.mjs build",
+    "desktop:install": "node scripts/desktop.mjs install"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "harper.js": "3.2.0",
+    "lucide-react": "^1.92.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~7.0.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0",
+    "vite-plus": "1.6.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": "1.4.5",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "bun@1.4.5",
+  "homepage": "https://thorfinn1712.github.io/Hone-Writing-Studio-/",
+  "desktopName": "hone.desktop"
+}
